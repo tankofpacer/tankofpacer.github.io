@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+{% block page_title %}{{ category }}{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="/assets/css/markdown.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+{% endblock %}
+
+{% block content %}
+<article class="article markdown-body">
+    <header class="article__header">
+        <h1 class="article__title">{{ title }}</h1>
+        <div class="article__meta">
+            <time datetime="{{ date_iso }}">{{ date_display }}</time>
+            {% if tags %}
+                {% for tag in tags %}
+                <span>·</span>
+                <span>{{ tag }}</span>
+                {% endfor %}
+            {% endif %}
+        </div>
+    </header>
+
+    <div class="article__body">
+        {{ content }}
+    </div>
+</article>
+
+{% if prev or next %}
+<nav class="post-nav">
+    {% if prev %}
+    <a class="post-nav__prev" href="{{ prev.url }}">
+        <span class="post-nav__label">← 上一篇</span>
+        <span class="post-nav__title">{{ prev.title }}</span>
+    </a>
+    {% endif %}
+    {% if next %}
+    <a class="post-nav__next" href="{{ next.url }}">
+        <span class="post-nav__label">下一篇 →</span>
+        <span class="post-nav__title">{{ next.title }}</span>
+    </a>
+    {% endif %}
+</nav>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+{% endblock %}

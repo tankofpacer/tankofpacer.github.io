@@ -1,0 +1,21 @@
+{#
+  partials/tab-group.html — Tab 组件模板片段
+  
+  用法：在 build.py 中通过 parse_tab_groups 调用，
+  接收 tabs 变量（数组，每项含 id / label / content）。
+  
+  CSS 依赖：assets/css/markdown.css 中的 .tab-group / .tab-nav / .tab-btn / .tab-panel 样式
+  JS 依赖：assets/js/components.js 中的 initTabs()
+#}
+<div class="tab-group">
+  <div class="tab-nav">
+    {% for tab in tabs %}
+    <button class="tab-btn{% if loop.first %} active{% endif %}" data-tab="{{ tab.id }}">{{ tab.label }}</button>
+    {% endfor %}
+  </div>
+  {% for tab in tabs %}
+  <div class="tab-panel{% if loop.first %} active{% endif %}" data-tab="{{ tab.id }}">
+    {{ tab.content | safe }}
+  </div>
+  {% endfor %}
+</div>

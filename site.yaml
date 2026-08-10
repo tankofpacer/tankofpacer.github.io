@@ -1,0 +1,62 @@
+# 站点构建配置
+# 由 build.py 读取，控制 Markdown → HTML 转换行为
+
+# 站点基本信息
+site:
+  title: "Tankofpacer"
+  description: "独立开发者的个人主页"
+  author: "Tankofpacer"
+  base_url: "https://tankofpacer.github.io"
+
+# 文章配置
+posts:
+  source_dir: "src/posts"          # Markdown 源文件目录
+  output_dir: "blog"               # 生成的 HTML 输出目录
+  # 文件名格式: YYYY-MM-DD-slug.md
+  # 生成的 URL: /blog/slug.html
+
+# 攻略配置
+guides:
+  source_dir: "src/guides"
+  output_dir: "guides"
+  # 文件名格式: slug.md
+  # 生成的 URL: /guides/slug.html
+
+# 资源目录（直接复制，不参与转换）
+assets:
+  - "assets/css"
+  - "assets/js"
+  - "assets/images"
+  - "assets/videos"
+
+# 攻略页面目录结构
+# 大分类可绑定页面（url），也可仅作为分组标题
+# 子页通过 slug 关联 src/guides/slug.md 文件
+guide_categories:
+  - name: "坐骑系统"
+    url: "/guides/"
+    pages:
+      - title: "机制介绍"
+        slug: "wynncraft-mount-guide"
+      - title: "个人技巧"
+        slug: "wynncraft-mount-strategy"
+templates:
+  # 文章页模板
+  post_template: "templates/post.html"
+  # 攻略页模板
+  guide_template: "templates/guide.html"
+  # 空页模板（主页/工具页等）
+  page_template: "templates/page.html"
+
+# Markdown 扩展
+markdown:
+  # 启用表格支持
+  tables: true
+  # 启用任务列表
+  task_lists: true
+  # 启用代码高亮（使用 highlight.js）
+  code_highlight: true
+  # 启用图片懒加载
+  lazy_images: true
+  # 自动给标题生成锚点
+  heading_anchors: true

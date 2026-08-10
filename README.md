@@ -1,2 +1,2 @@
 # tankofpacer.github.io
-不积跬步无以至千里
+只是一个简单的个人页面

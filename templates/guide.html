@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+{% block page_title %}攻略{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="/assets/css/markdown.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+{% endblock %}
+
+{% block page_sidebar %}
+<aside class="guide-toc">
+    <nav class="guide-toc__nav">
+        {% for cat in guide_categories %}
+        <div class="guide-toc__category">
+            {% if cat.url %}
+                <a href="{{ cat.url }}" class="guide-toc__cat-link">{{ cat.name }}</a>
+            {% else %}
+                <span class="guide-toc__cat-label">{{ cat.name }}</span>
+            {% endif %}
+            <ul class="guide-toc__pages">
+                {% for page in cat.pages %}
+                <li class="guide-toc__item {% if page.slug == current_slug %}is-active{% endif %}">
+                    <a href="/guides/{{ page.slug }}.html">{{ page.title }}</a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+    </nav>
+</aside>
+{% endblock %}
+
+{% block content %}
+<!-- 攻略信息栏 -->
+<div class="guide-header">
+    <h1 class="guide-header__title">{{ title }}</h1>
+    {% if game_version %}
+    <div class="guide-header__meta">
+        <span class="guide-header__badge">游戏版本: {{ game_version }}</span>
+        <span class="guide-header__badge">最后更新: {{ date_display }}</span>
+    </div>
+    {% endif %}
+</div>
+
+<article class="article markdown-body">
+    <div class="article__body">
+        {{ content }}
+    </div>
+</article>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+{% endblock %}

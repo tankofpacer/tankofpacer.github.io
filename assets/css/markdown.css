@@ -1,0 +1,411 @@
+/* =========================================
+   Markdown 渲染样式 — 表格、代码块、引用等
+   ========================================= */
+
+/* ---------- 表格 ---------- */
+.markdown-body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: var(--space-lg);
+    font-size: 0.9rem;
+    overflow-x: auto;
+    display: block;
+}
+
+.markdown-body table thead {
+    border-bottom: 2px solid var(--border);
+}
+
+.markdown-body table th,
+.markdown-body table td {
+    padding: var(--space-sm) var(--space-md);
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+.markdown-body table th {
+    font-weight: 600;
+    color: var(--text);
+    background: var(--bg-elevated);
+}
+
+.markdown-body table tr:hover td {
+    background: var(--bg-overlay);
+}
+
+/* 表格横向滚动容器 */
+.table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-lg);
+}
+
+.table-wrapper table {
+    margin-bottom: 0;
+    display: table;
+}
+
+/* ---------- 任务列表 ---------- */
+.markdown-body .task-list-item {
+    list-style: none;
+    padding-left: 0;
+}
+
+.markdown-body .task-list-item input[type="checkbox"] {
+    margin-right: var(--space-sm);
+    accent-color: var(--accent);
+    cursor: default;
+}
+
+/* ---------- 图片与视频 ---------- */
+.markdown-body img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    display: block;
+    margin: var(--space-lg) 0;
+}
+
+/* 图片懒加载占位 */
+.markdown-body img[loading="lazy"] {
+    background: var(--bg-elevated);
+    min-height: 200px;
+}
+
+/* 视频容器（保持 16:9 比例） */
+.markdown-body .video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 */
+    height: 0;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    margin: var(--space-lg) 0;
+    border: 1px solid var(--border);
+}
+
+.markdown-body .video-wrapper iframe,
+.markdown-body .video-wrapper video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* 本地视频样式 */
+.markdown-body video {
+    max-width: 100%;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    display: block;
+    margin: var(--space-lg) 0;
+}
+
+/* ---------- 标题锚点 ---------- */
+.markdown-body h2[id],
+.markdown-body h3[id] {
+    scroll-margin-top: 80px;
+}
+
+.markdown-body .heading-anchor {
+    margin-left: var(--space-sm);
+    color: var(--text-muted);
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.markdown-body h2:hover .heading-anchor,
+.markdown-body h3:hover .heading-anchor {
+    opacity: 1;
+}
+
+/* ---------- 代码高亮（highlight.js 适配） ---------- */
+.markdown-body pre {
+    background: var(--bg-overlay);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    overflow-x: auto;
+    margin-bottom: var(--space-lg);
+}
+
+.markdown-body pre code {
+    background: none;
+    padding: 0;
+    color: var(--text);
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+/* ---------- 自定义卡片块 (callout) ---------- */
+.callout {
+    display: flex;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    margin-bottom: var(--space-lg);
+    background: var(--bg-elevated);
+}
+
+.callout__icon {
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    line-height: 1.5;
+}
+
+.callout__content {
+    flex: 1;
+    min-width: 0;
+}
+
+.callout__content > *:first-child {
+    margin-top: 0;
+}
+
+.callout__content > *:last-child {
+    margin-bottom: 0;
+}
+
+/* info — 蓝色 */
+.callout--info {
+    border-color: var(--accent-dim);
+    background: var(--accent-glow);
+}
+
+/* warning — 黄色 */
+.callout--warning {
+    border-color: var(--warning);
+    background: rgba(210, 153, 34, 0.1);
+}
+
+/* tips — 绿色 */
+.callout--tips {
+    border-color: var(--success);
+    background: rgba(63, 185, 80, 0.1);
+}
+
+/* danger — 红色 */
+.callout--danger {
+    border-color: var(--danger);
+    background: rgba(248, 81, 73, 0.1);
+}
+
+/* note — 灰色 */
+.callout--note {
+    border-color: var(--border-hover);
+    background: var(--bg-overlay);
+}
+
+/* ---------- 自定义内联格式 ---------- */
+
+/* ==高亮== */
+.markdown-body mark {
+    background: rgba(210, 153, 34, 0.3);
+    color: var(--text);
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-sm);
+}
+
+/* !!警告!! */
+.markdown-body .text-alert {
+    color: var(--danger);
+    font-weight: 600;
+}
+
+/* ^^上标^^ */
+.markdown-body sup {
+    font-size: 0.75em;
+    vertical-align: super;
+    color: var(--accent);
+}
+
+/* ,,下标,, */
+.markdown-body sub {
+    font-size: 0.75em;
+    vertical-align: sub;
+    color: var(--text-secondary);
+}
+
+/* 删除线（GitHub 风格 ~~删除~~） */
+.markdown-body del {
+    color: var(--text-muted);
+    text-decoration: line-through;
+    text-decoration-color: var(--text-secondary);
+}
+.markdown-body del {
+    color: var(--text-muted);
+    text-decoration: line-through;
+    text-decoration-color: var(--danger);
+}
+
+/* ---------- 攻略专用样式 ---------- */
+.markdown-body pre {
+    background: var(--bg-overlay);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    overflow-x: auto;
+    margin-bottom: var(--space-lg);
+}
+
+.markdown-body pre code {
+    background: none;
+    padding: 0;
+    color: var(--text);
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+/* ---------- 攻略专用样式 ---------- */
+.guide-header {
+    margin-bottom: var(--space-xl);
+    padding-bottom: var(--space-lg);
+    border-bottom: 1px solid var(--border);
+}
+
+.guide-header__title {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: var(--space-md);
+}
+
+.guide-header__meta {
+    display: flex;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+}
+
+.guide-header__badge {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    background: var(--bg-elevated);
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+}
+
+/* ---------- 文章导航 ---------- */
+.post-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-lg);
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--border);
+}
+
+.post-nav__prev,
+.post-nav__next {
+    flex: 1;
+    padding: var(--space-md);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.post-nav__prev:hover,
+.post-nav__next:hover {
+    border-color: var(--accent-dim);
+    text-decoration: none;
+}
+
+.post-nav__next {
+    text-align: right;
+}
+
+.post-nav__label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: var(--space-xs);
+}
+
+.post-nav__title {
+    display: block;
+    font-size: 1rem;
+    color: var(--text);
+    font-weight: 600;
+}
+
+.post-nav__prev:hover .post-nav__title,
+.post-nav__next:hover .post-nav__title {
+    color: var(--accent);
+}
+
+
+/* =========================================
+   Tab 组件 — 材料表格分页切换
+   ========================================= */
+
+.tab-group {
+    margin: var(--space-lg) 0;
+}
+
+/* Tab 按钮栏 */
+.tab-nav {
+    display: flex;
+    gap: 2px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    border-bottom: 2px solid var(--border);
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+}
+
+.tab-nav::-webkit-scrollbar {
+    height: 4px;
+}
+
+.tab-nav::-webkit-scrollbar-thumb {
+    background: var(--border-hover);
+    border-radius: 2px;
+}
+
+/* Tab 按钮 */
+.tab-btn {
+    padding: 8px 14px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    cursor: pointer;
+    white-space: nowrap;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+
+.tab-btn:hover {
+    color: var(--text);
+    background: var(--bg-overlay);
+}
+
+.tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    font-weight: 600;
+}
+
+/* Tab 内容面板 */
+.tab-panel {
+    display: none;
+    padding-top: var(--space-md);
+}
+
+.tab-panel.active {
+    display: block;
+}
+
+/* Tab 内表格容器微调 */
+.tab-panel .table-wrapper {
+    margin-bottom: 0;
+}

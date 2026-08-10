@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %} — Tankofpacer</title>
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <!-- 顶部工具栏 -->
+    <header class="topbar">
+        <div class="topbar__inner">
+            <button class="topbar__menu-btn js-sidebar-open" aria-label="展开侧边栏">☰</button>
+            <span class="topbar__title">{% block page_title %}{% endblock %}</span>
+        </div>
+    </header>
+
+    <!-- 页面侧边栏（攻略目录等） -->
+    {% block page_sidebar %}{% endblock %}
+
+    <!-- 主内容 -->
+    <div class="container page">
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer class="site-footer">
+        <p>Built with Markdown + Jinja2 · Hosted on GitHub Pages</p>
+    </footer>
+
+    <script src="/assets/js/components.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
