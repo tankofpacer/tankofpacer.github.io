@@ -16,6 +16,8 @@ import re
 import sys
 import shutil
 import argparse
+import urllib.parse
+from markdown.extensions.toc import slugify_unicode
 from pathlib import Path
 from datetime import datetime
 
@@ -46,14 +48,23 @@ TEMPLATES = BASE_DIR / "templates"
 jinja_env = Environment(loader=FileSystemLoader(str(TEMPLATES)))
 
 # Markdown 扩展
+# 1. 扩展名称列表（纯字符串）
 MD_EXTENSIONS = [
     "tables",
     "fenced_code",
     "toc",
     "nl2br",
     "sane_lists",
-    "extra",  # 支持 HTML 块内的 Markdown 解析 (md_in_html)
+    "extra",
 ]
+
+# 2. 扩展参数配置字典
+MD_EXTENSION_CONFIGS = {
+    "toc": {
+        "permalink": False,
+        "slugify": slugify_unicode,
+    }
+}
 
 
 # ==================== 工具函数 ====================
@@ -92,7 +103,10 @@ class SiteBuilder:
         custom_exts = get_site_extensions(jinja_env=jinja_env)
         all_extensions = MD_EXTENSIONS + custom_exts
 
-        self.md = markdown.Markdown(extensions=all_extensions)
+        self.md = markdown.Markdown(
+            extensions=all_extensions,
+            extension_configs=MD_EXTENSION_CONFIGS
+        )
         self.posts = []
         self.guides = []
 
@@ -105,6 +119,11 @@ class SiteBuilder:
             except yaml.YAMLError as e:
                 print(f"  ⚠ 无法解析 site.yaml: {e}")
         self.guide_categories = self.site_config.get("guide_categories", [])
+        self.valid_guide_category_slugs = {
+            str(cat.get("slug", "")).strip()
+            for cat in self.guide_categories
+            if str(cat.get("slug", "")).strip()
+        }
 
     def clean(self):
         """清理构建输出（保留手动编写的文件）"""
@@ -179,13 +198,26 @@ class SiteBuilder:
         out_path.write_text(html, encoding="utf-8")
         print(f"  ✓ {md_path.name} → {out_path.relative_to(BASE_DIR)}")
 
-    def build_guide(self, md_path):
-        """构建单篇攻略"""
+    def _extract_guide_category(self, meta):
+        """从 Frontmatter 中提取并校验 category；非法值直接抛异常。"""
+        raw_category = meta.get("category")
+        if raw_category is None:
+            return ""
+        category = str(raw_category).strip()
+        if not category:
+            return ""
+        if category not in self.valid_guide_category_slugs:
+            raise ValueError(f"无效的攻略分类: {raw_category}")
+        return category
+
+    def collect_guide(self, md_path):
+        """读取单篇攻略源文件，校验分类，返回元数据（含已渲染正文）。"""
         with open(md_path, "r", encoding="utf-8") as f:
             content = f.read()
 
         meta, body = extract_frontmatter(content)
         slug = md_path.stem
+        category = self._extract_guide_category(meta)
 
         # 核心：解析 Callout、Inline Styles、Tabs 及包裹层均在管道内部自动完成
         self.md.reset()
@@ -200,23 +232,46 @@ class SiteBuilder:
             "url": f"/guides/{slug}.html",
             "game_version": meta.get("game_version", ""),
             "date_display": updated_str,
+            "category": category,
+            "html_content": html_content,
         }
         self.guides.append(guide_meta)
+        return guide_meta
 
-        # 渲染 Jinja2 模板
+    def _group_guides(self):
+        """按 category 分组；未填写的归入 uncategorized_pages。"""
+        categorized = {slug: [] for slug in self.valid_guide_category_slugs}
+        uncategorized = []
+        for guide in self.guides:
+            if guide["category"]:
+                categorized[guide["category"]].append(guide)
+            else:
+                uncategorized.append(guide)
+        # 保持顺序稳定
+        for slug in categorized:
+            categorized[slug].sort(key=lambda g: g["slug"])
+        uncategorized.sort(key=lambda g: g["slug"])
+        return categorized, uncategorized
+
+    def render_guide_page(self, guide_meta, categorized, uncategorized):
+        """渲染单篇攻略 HTML。"""
         template = jinja_env.get_template("guide.html")
+        active_category = guide_meta["category"] or "uncategorized"
         html = template.render(
             title=guide_meta["title"],
             game_version=guide_meta["game_version"],
             date_display=guide_meta["date_display"],
-            content=html_content,
+            content=guide_meta["html_content"],
             guide_categories=self.guide_categories,
-            current_slug=slug,
+            categorized_pages=categorized,
+            uncategorized_pages=uncategorized,
+            current_slug=guide_meta["slug"],
+            active_category_slug=active_category,
         )
 
-        out_path = OUT_GUIDES / f"{slug}.html"
+        out_path = OUT_GUIDES / f"{guide_meta['slug']}.html"
         out_path.write_text(html, encoding="utf-8")
-        print(f"  ✓ {md_path.name} → {out_path.relative_to(BASE_DIR)}")
+        print(f"  ✓ {out_path.name} → {out_path.relative_to(BASE_DIR)}")
 
     def build_articles_index(self):
         """生成文章列表页 blog/index.html"""
@@ -252,30 +307,36 @@ class SiteBuilder:
         (OUT_BLOG / "index.html").write_text(html, encoding="utf-8")
         print(f"  ✓ blog/index.html 已生成（{len(self.posts)} 篇文章）")
 
-    def build_guides_index(self):
-        """生成攻略列表页 guides/index.html"""
-        guides_html = ""
-        for guide in self.guides:
-            version_badge = f'<span class="guide-header__badge">版本: {guide["game_version"]}</span>' if guide["game_version"] else ""
-            guides_html += f"""
-            <div class="project-card" style="margin-bottom: var(--space-lg);">
-                <h3 class="project-card__title"><a href="{guide['url']}">{guide['title']}</a></h3>
-                <p class="project-card__desc">
-                    {version_badge}
-                    <span class="guide-header__badge">更新: {guide['date_display']}</span>
-                </p>
-            </div>
-            """
+    def build_guides_index(self, categorized, uncategorized):
+        """生成攻略首页 guides/index.html（由 src/guides/index.md 渲染）。"""
+        index_path = SRC_GUIDES / "index.md"
+        if not index_path.exists():
+            print("  ⚠ 未找到 src/guides/index.md，跳过攻略首页生成")
+            return
 
-        template = jinja_env.get_template("page.html")
+        with open(index_path, "r", encoding="utf-8") as f:
+            content = f.read()
+
+        meta, body = extract_frontmatter(content)
+        self.md.reset()
+        html_content = self.md.convert(body)
+
+        template = jinja_env.get_template("guide.html")
         html = template.render(
-            title="攻略",
-            content=f'<h1 class="page-title">攻略</h1>\n<div class="project-grid">{guides_html}</div>',
+            title=meta.get("title", "攻略"),
+            game_version="",
+            date_display="",
+            content=html_content,
+            guide_categories=self.guide_categories,
+            categorized_pages=categorized,
+            uncategorized_pages=uncategorized,
+            current_slug=None,
+            active_category_slug=None,
         )
 
         OUT_GUIDES.mkdir(exist_ok=True)
         (OUT_GUIDES / "index.html").write_text(html, encoding="utf-8")
-        print(f"  ✓ guides/index.html 已生成（{len(self.guides)} 篇攻略）")
+        print(f"  ✓ guides/index.html 已生成")
 
     def build_all(self):
         """执行完整构建"""
@@ -294,18 +355,28 @@ class SiteBuilder:
         else:
             print("  ℹ 未找到文章源文件")
 
-        # 构建攻略
+        # 收集攻略元数据（首页 index.md 不参与普通攻略构建）
         print("\n🎮 构建攻略...")
+        guide_metas = []
         if SRC_GUIDES.exists():
             for md_file in sorted(SRC_GUIDES.glob("*.md")):
-                self.build_guide(md_file)
+                if md_file.stem == "index":
+                    continue
+                guide_metas.append(self.collect_guide(md_file))
         else:
             print("  ℹ 未找到攻略源文件")
+
+        # 按分类分组
+        categorized, uncategorized = self._group_guides()
+
+        # 渲染各攻略页面
+        for guide_meta in guide_metas:
+            self.render_guide_page(guide_meta, categorized, uncategorized)
 
         # 生成索引页
         print("\n📑 生成索引页...")
         self.build_articles_index()
-        self.build_guides_index()
+        self.build_guides_index(categorized, uncategorized)
 
         print("\n" + "=" * 50)
         print("✅ 构建完成!")

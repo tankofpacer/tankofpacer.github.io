@@ -12,21 +12,33 @@
 <aside class="guide-toc">
     <nav class="guide-toc__nav">
         {% for cat in guide_categories %}
-        <div class="guide-toc__category">
-            {% if cat.url %}
-                <a href="{{ cat.url }}" class="guide-toc__cat-link">{{ cat.name }}</a>
-            {% else %}
-                <span class="guide-toc__cat-label">{{ cat.name }}</span>
-            {% endif %}
+        {% set pages = categorized_pages.get(cat.slug, []) %}
+        <details class="guide-toc__category" data-slug="{{ cat.slug }}" {% if cat.slug == active_category_slug %}open{% endif %}>
+            <summary class="guide-toc__cat-summary">{{ cat.name }}</summary>
             <ul class="guide-toc__pages">
-                {% for page in cat.pages %}
+                {% for page in pages %}
                 <li class="guide-toc__item {% if page.slug == current_slug %}is-active{% endif %}">
                     <a href="/guides/{{ page.slug }}.html">{{ page.title }}</a>
                 </li>
                 {% endfor %}
             </ul>
-        </div>
+            <hr class="guide-toc__divider">
+        </details>
         {% endfor %}
+
+        {% if uncategorized_pages %}
+        <details class="guide-toc__category" data-slug="uncategorized" {% if active_category_slug == 'uncategorized' %}open{% endif %}>
+            <summary class="guide-toc__cat-summary">未分类</summary>
+            <ul class="guide-toc__pages">
+                {% for page in uncategorized_pages %}
+                <li class="guide-toc__item {% if page.slug == current_slug %}is-active{% endif %}">
+                    <a href="/guides/{{ page.slug }}.html">{{ page.title }}</a>
+                </li>
+                {% endfor %}
+            </ul>
+            <hr class="guide-toc__divider">
+        </details>
+        {% endif %}
     </nav>
 </aside>
 {% endblock %}

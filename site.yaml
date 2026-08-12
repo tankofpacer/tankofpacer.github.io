@@ -29,17 +29,11 @@ assets:
   - "assets/images"
   - "assets/videos"
 
-# 攻略页面目录结构
-# 大分类可绑定页面（url），也可仅作为分组标题
-# 子页通过 slug 关联 src/guides/slug.md 文件
+# 攻略页面分类配置
+# 子页通过 Markdown Frontmatter 中的 category 字段关联到对应 slug
 guide_categories:
   - name: "坐骑系统"
-    url: "/guides/"
-    pages:
-      - title: "机制介绍"
-        slug: "wynncraft-mount-guide"
-      - title: "个人技巧"
-        slug: "wynncraft-mount-strategy"
+    slug: "mounts"
 templates:
   # 文章页模板
   post_template: "templates/post.html"

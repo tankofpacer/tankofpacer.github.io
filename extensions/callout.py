@@ -69,17 +69,16 @@ class CalloutBlockProcessor(BlockProcessor):
         return bool(self.CALLOUT_START_RE.match(first_line))
 
     def run(self, parent, blocks):
-        """处理 callout 块"""
-        # 获取起始块（可能是包含整个 callout 的单个块）
+        """处理跨多行的 callout 块，直到显式遇到结束标记 ::: 为止。"""
         block = blocks.pop(0)
         lines = block.split('\n')
 
         # 第一行必须是 ::: type，捕获标题文本（如 💡 综合建议）
         match = self.CALLOUT_START_RE.match(lines[0])
         if not match:
-            # 不符合预期，放回并跳过
             blocks.insert(0, block)
             return
+
         callout_type = match.group(1).lower()
         title_text = match.group(2).strip() if match.group(2) else ''
 
@@ -89,22 +88,55 @@ class CalloutBlockProcessor(BlockProcessor):
 
         config = self.CALLOUT_MAP.get(callout_type, self.CALLOUT_MAP['note'])
 
-        # 在剩余行中查找结束标记 :::
         content_lines = []
-        end_index = -1
-        for i in range(1, len(lines)):
-            if self.CALLOUT_END_RE.match(lines[i]):
-                end_index = i
+        end_found = False
+        remaining_after_end = []
+
+        # 处理第一个 block 中起始行之后的内容
+        first_end_index = -1
+        for i, line in enumerate(lines[1:], start=1):
+            if self.CALLOUT_END_RE.match(line):
+                first_end_index = i
+                end_found = True
                 break
-            content_lines.append(lines[i])
+            content_lines.append(line)
+
+        # 如果结束标记在第一个 block 中，结束标记之后的行需要放回 blocks
+        if first_end_index != -1 and first_end_index + 1 < len(lines):
+            remaining_after_end = lines[first_end_index + 1:]
+
+        # 如果第一个 block 未找到结束标记，继续消费后续 blocks
+        while not end_found and blocks:
+            next_block = blocks.pop(0)
+            next_lines = next_block.split('\n')
+
+            # 如果下一个 block 的第一行就是结束标记，不要在内容末尾额外添加空行
+            if not self.CALLOUT_END_RE.match(next_lines[0]):
+                # 恢复原始的空行分隔，使后续 block 成为新的段落
+                if content_lines and content_lines[-1] != '':
+                    content_lines.append('')
+
+            end_index_in_block = -1
+            for i, line in enumerate(next_lines):
+                if self.CALLOUT_END_RE.match(line):
+                    end_index_in_block = i
+                    end_found = True
+                    break
+
+            if end_index_in_block != -1:
+                content_lines.extend(next_lines[:end_index_in_block])
+                if end_index_in_block + 1 < len(next_lines):
+                    remaining_after_end = next_lines[end_index_in_block + 1:]
+            else:
+                content_lines.extend(next_lines)
 
         # 如果第一行有标题文本，加到内容最前面
         if title_text:
             content_lines.insert(0, f'**{title_text}**')
 
-        # 如果找到了结束标记，结束标记之后的行需要放回 blocks 开头
-        if end_index != -1 and end_index + 1 < len(lines):
-            remaining = '\n'.join(lines[end_index + 1:])
+        # 如果结束标记之后还有剩余内容，放回 blocks 开头继续解析
+        if remaining_after_end:
+            remaining = '\n'.join(remaining_after_end)
             if remaining.strip():
                 blocks.insert(0, remaining)
 

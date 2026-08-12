@@ -60,6 +60,54 @@
         );
     }
 
+    // ==================== 攻略目录折叠持久化 ====================
+    function initGuideToc() {
+        var toc = document.querySelector('.guide-toc__nav');
+        if (!toc) return;
+
+        var activeItem = toc.querySelector('.guide-toc__item.is-active');
+        var activeCategory = activeItem ? activeItem.closest('.guide-toc__category') : null;
+        var activeSlug = activeCategory ? activeCategory.dataset.slug : null;
+
+        var storageKey = 'guide-toc-open';
+        var openSlugs = [];
+        try {
+            openSlugs = JSON.parse(localStorage.getItem(storageKey)) || [];
+            if (!Array.isArray(openSlugs)) openSlugs = [];
+        } catch (e) {
+            openSlugs = [];
+        }
+
+        var detailsList = toc.querySelectorAll('.guide-toc__category');
+        detailsList.forEach(function (details) {
+            var slug = details.dataset.slug;
+
+            // 含有当前激活页面的分类强制展开；其余按 localStorage 还原
+            if (slug && slug === activeSlug) {
+                details.open = true;
+            } else {
+                details.open = slug ? openSlugs.indexOf(slug) !== -1 : false;
+            }
+
+            details.addEventListener('toggle', function () {
+                var current = [];
+                try {
+                    current = JSON.parse(localStorage.getItem(storageKey)) || [];
+                    if (!Array.isArray(current)) current = [];
+                } catch (e) {
+                    current = [];
+                }
+
+                if (details.open) {
+                    if (current.indexOf(slug) === -1) current.push(slug);
+                } else {
+                    current = current.filter(function (s) { return s !== slug; });
+                }
+                localStorage.setItem(storageKey, JSON.stringify(current));
+            });
+        });
+    }
+
     // ==================== Tab 组件 ====================
     function initTabs() {
         document.querySelectorAll('.tab-group').forEach(function (group) {
@@ -112,6 +160,9 @@
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') close();
         });
+
+        // 初始化攻略目录折叠状态
+        initGuideToc();
 
         // 初始化 Tab 组件
         initTabs();

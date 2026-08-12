@@ -237,11 +237,6 @@
     text-decoration: line-through;
     text-decoration-color: var(--text-secondary);
 }
-.markdown-body del {
-    color: var(--text-muted);
-    text-decoration: line-through;
-    text-decoration-color: var(--danger);
-}
 
 /* ---------- 攻略专用样式 ---------- */
 .markdown-body pre {
