@@ -32,8 +32,10 @@ assets:
 # 攻略页面分类配置
 # 子页通过 Markdown Frontmatter 中的 category 字段关联到对应 slug
 guide_categories:
-  - name: "坐骑系统"
+  - name: "Wynncraft坐骑"
     slug: "mounts"
+  - name: "Wynncraft Raids"
+    slug: "raids"
 templates:
   # 文章页模板
   post_template: "templates/post.html"

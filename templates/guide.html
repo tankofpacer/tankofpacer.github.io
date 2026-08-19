@@ -47,12 +47,13 @@
 <!-- 攻略信息栏 -->
 <div class="guide-header">
     <h1 class="guide-header__title">{{ title }}</h1>
-    {% if game_version %}
+
     <div class="guide-header__meta">
+        {% if game_version %}
         <span class="guide-header__badge">游戏版本: {{ game_version }}</span>
+        {% endif %}
         <span class="guide-header__badge">最后更新: {{ date_display }}</span>
     </div>
-    {% endif %}
 </div>
 
 <article class="article markdown-body">
