@@ -99,8 +99,17 @@ def extract_frontmatter(content):
 
 class SiteBuilder:
     def __init__(self):
-        # 加载所有自定义扩展（传入 jinja_env）
-        custom_exts = get_site_extensions(jinja_env=jinja_env)
+        # 加载站点配置（攻略目录结构等）
+        self.site_config = {}
+        config_path = BASE_DIR / "site.yaml"
+        if config_path.exists():
+            try:
+                self.site_config = yaml.safe_load(config_path.read_text(encoding="utf-8")) or {}
+            except yaml.YAMLError as e:
+                print(f"  ⚠ 无法解析 site.yaml: {e}")
+
+        # 加载所有自定义扩展（传入 jinja_env 与 site_config）
+        custom_exts = get_site_extensions(jinja_env=jinja_env, site_config=self.site_config)
         all_extensions = MD_EXTENSIONS + custom_exts
 
         self.md = markdown.Markdown(
@@ -110,14 +119,6 @@ class SiteBuilder:
         self.posts = []
         self.guides = []
 
-        # 加载站点配置（攻略目录结构等）
-        self.site_config = {}
-        config_path = BASE_DIR / "site.yaml"
-        if config_path.exists():
-            try:
-                self.site_config = yaml.safe_load(config_path.read_text(encoding="utf-8")) or {}
-            except yaml.YAMLError as e:
-                print(f"  ⚠ 无法解析 site.yaml: {e}")
         self.guide_categories = self.site_config.get("guide_categories", [])
         self.valid_guide_category_slugs = {
             str(cat.get("slug", "")).strip()

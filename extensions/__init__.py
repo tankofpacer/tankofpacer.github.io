@@ -8,7 +8,14 @@ from .tab_group import TabGroupExtension
 from .wrappers import ResponsiveWrappersExtension
 
 
-def get_site_extensions(jinja_env=None):
+def get_site_extensions(jinja_env=None, site_config=None):
+    """返回全站所有自定义扩展实例列表"""
+    return [
+        CalloutExtension(),
+        InlineStylesExtension(site_config=site_config),
+        TabGroupExtension(jinja_env=jinja_env),
+        ResponsiveWrappersExtension(),
+    ]
     """返回全站所有自定义扩展实例列表"""
     return [
         CalloutExtension(),

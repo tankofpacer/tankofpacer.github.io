@@ -8,6 +8,103 @@ site:
   author: "Tankofpacer"
   base_url: "https://tankofpacer.github.io"
 
+# 默认色号表 (用于 %{option}正文% 行内样式)
+common_colors:
+  white:        "#F9FFFE"
+  orange:       "#F9801D"
+  magenta:      "#C74EBD"
+  light_blue:   "#3AB3DA"
+  yellow:       "#FED83D"
+  lime:         "#80C71F"
+  pink:         "#F38BAA"
+  gray:         "#474F52"
+  light_gray:   "#9D9D97"
+  cyan:         "#169C9C"
+  purple:       "#8932B8"
+  blue:         "#3C44AA"
+  brown:        "#835432"
+  green:        "#5E7C16"
+  red:          "#B02E26"
+  black:        "#1D1D21"
+
+# 预设保留词表 (用于 %{option}正文% 行内样式)
+text_style_presets:
+  Normal:
+    color: "#FFFFFF"
+    font: "'Impact', 'Arial Black', sans-serif"
+  Unique:
+    color: "#FFFF55"
+    font: "'Impact', 'Arial Black', sans-serif"
+  Rare:
+    color: "#FF55FF"
+    font: "'Impact', 'Arial Black', sans-serif"
+  Legendary:
+    color: "#55FFFF"
+    font: "'Impact', 'Arial Black', sans-serif"
+  Fabled:
+    color: "#FF5555"
+    font: "'Impact', 'Arial Black', sans-serif"
+  Mythic:
+    color: "#AA00AA"
+    font: "'Impact', 'Arial Black', sans-serif"
+
+# 文章配置
+posts:
+  source_dir: "src/posts"          # Markdown 源文件目录
+  output_dir: "blog"               # 生成的 HTML 输出目录
+  # 文件名格式: YYYY-MM-DD-slug.md
+  # 生成的 URL: /blog/slug.html
+
+# 攻略配置
+guides:
+  source_dir: "src/guides"
+  output_dir: "guides"
+  # 文件名格式: slug.md
+  # 生成的 URL: /guides/slug.html
+
+# 资源目录（直接复制，不参与转换）
+assets:
+  - "assets/css"
+  - "assets/js"
+  - "assets/images"
+  - "assets/videos"
+
+# 攻略页面分类配置
+# 子页通过 Markdown Frontmatter 中的 category 字段关联到对应 slug
+guide_categories:
+  - name: "Wynncraft坐骑"
+    slug: "mounts"
+  - name: "Wynncraft Raids"
+    slug: "raids"
+templates:
+  # 文章页模板
+  post_template: "templates/post.html"
+  # 攻略页模板
+  guide_template: "templates/guide.html"
+  # 空页模板（主页/工具页等）
+  page_template: "templates/page.html"
+
+# Markdown 扩展
+markdown:
+  # 启用表格支持
+  tables: true
+  # 启用任务列表
+  task_lists: true
+  # 启用代码高亮（使用 highlight.js）
+  code_highlight: true
+  # 启用图片懒加载
+  lazy_images: true
+  # 自动给标题生成锚点
+  heading_anchors: true
+# 由 build.py 读取，控制 Markdown → HTML 转换行为
+
+# 站点基本信息
+site:
+  title: "Tankofpacer"
+  description: "独立开发者的个人主页"
+  author: "Tankofpacer"
+  base_url: "https://tankofpacer.github.io"
+
 # 文章配置
 posts:
   source_dir: "src/posts"          # Markdown 源文件目录
