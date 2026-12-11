@@ -17,7 +17,7 @@ category: "mounts"
 
 当前共有三种坐骑：**Horse**（马）、**Wyvern**（飞龙）和 **Adasaur**（跃羽龙）。每种坐骑都可以从特定的 Mount Merchant 处购买，价格为 **24 Emerald Blocks**。不过，在购买后必须先将其放入对应的 **Mount Enclosure** 中才能骑乘。Wynncraft 世界中分布着三座 Enclosure，每座附近都配备有 Mount Merchant、Bank 和 Scroll Merchant，方便玩家使用。
 
-要将坐骑安置到 Enclosure 中，请与 **Feeder** 交互（**右键点击**），打开主界面。随后，可以将坐骑鞍具从背包拖拽到界面左侧的槽位中。玩家初始拥有 **3 个槽位**，在达到 **HERO+** 和 **CHAMPION** 等级时各额外解锁 1 个。每种坐骑只能放入对应的 Enclosure，例如：Horse 必须在 **Ternaves Ranch**（位于 Wynn 大陆）购买和存放。
+要将坐骑安置到 Enclosure 中，请与 **Feeder** 交互（**右键点击**），打开主界面。随后，可以将坐骑鞍具从背包拖拽到界面左侧的槽位中。玩家初始拥有 **2 个槽位**，达到 **VIP+** 时解锁第 3 个，**HERO+** 时解锁第 4 个，**CHAMPION** 时解锁第 5 个。每种坐骑只能放入对应的 Enclosure，例如：Horse 必须在 **Ternaves Ranch**（位于 Wynn 大陆）购买和存放。
 
 将坐骑鞍具放入 Enclosure 后，玩家可以**左键点击**它，获得一个召唤坐骑的道具。该道具可以在任意地点**右键使用**以召唤并开始骑乘。若召唤道具被丢弃则会消失，但可以在对应 Enclosure 中免费重新领取。同一种坐骑可以创建多个召唤道具，分发到多个角色使用。只要至少有一个角色满足该坐骑的 **Combat Level** 和 **Quest** 要求，任何角色都可以使用该坐骑。
 
@@ -63,8 +63,6 @@ Current Level 可以通过骑乘并收集 **Powerups** 来提升，最高可提�
 骑乘任意坐骑时，附近会频繁刷新随机 **Powerups**。只要坐骑的 Energy 未耗尽（详见「Energy」部分），触碰到 Powerups 会消耗 **2 点 Energy**，并提升坐骑八项属性中的一项，具体取决于道具的外观。提升 **Training** 属性后，所有通过 Powerups 获得的等级都会增加少量加成（例如：每道具 +1.1 级而非 +1 级）。
 
 更罕见地，还会出现 **Boost Powerups**，这些是临时增益，效果可通过提升 **Boost** 属性增强。**Energy Boost** 可恢复少量 Energy，**Speed Boost** 可短暂大幅提升坐骑极速。它们同样消耗 Energy，且当坐骑 Energy 为 0 时无法拾取，包括本应恢复能量的 Energy Boost。
-
-Powerups 的刷新似乎遵循一种「池」机制：如果持续不拾取某一类型的道具，后续该类型道具的刷新率会提高（甚至只刷新该类型）。这个池在不同角色之间、切换坐骑后都会保留。这意味着你可以使用另一坐骑来「塑造」可用 Powerups 的池，从而更有针对性地训练目标坐骑，以节省 Energy。
 
 | Icon | Name |
 |---|---|
@@ -144,7 +142,7 @@ Feeding Time 由坐骑的 **Average Limit**（八项 Level Limit 之和除以 8�
 |---|---|---|---|---|---|---|---|---|
 | Copper Ingot |  |  |  | +4 |  | +8 |  |  |
 | Copper Gem | +4 |  |  | +2 |  |  |  | +6 |
-| Oak Wood | +2 | +6 |  |  |  | +4 |  |  |
+| Oak Plank | +2 | +6 |  |  |  | +4 |  |  |
 | Oak Paper |  |  | +8 |  |  |  | +4 |  |
 | Wheat String |  | +2 |  |  | +4 |  | +6 |  |
 | Wheat Grains | +8 |  | +4 |  |  |  |  |  |
@@ -159,7 +157,7 @@ Feeding Time 由坐骑的 **Average Limit**（八项 Level Limit 之和除以 8�
 |---|---|---|---|---|---|---|---|---|
 | Granite Ingot |  |  |  | +5 |  | +10 |  |  |
 | Granite Gem | +5 |  |  | +2 |  |  |  | +8 |
-| Birch Wood | +2 | +8 |  |  |  | +5 |  |  |
+| Birch Plank | +2 | +8 |  |  |  | +5 |  |  |
 | Birch Paper |  |  | +10 |  |  |  | +5 |  |
 | Barley String |  | +2 |  |  | +5 |  | +8 |  |
 | Barley Grains | +10 |  | +5 |  |  |  |  |  |
@@ -174,7 +172,7 @@ Feeding Time 由坐骑的 **Average Limit**（八项 Level Limit 之和除以 8�
 |---|---|---|---|---|---|---|---|---|
 | Gold Ingot |  |  |  | +5 |  | +12 |  |  |
 | Gold Gem | +6 |  |  | +3 |  |  |  | +9 |
-| Willow Wood | +3 | +9 |  |  |  | +6 |  |  |
+| Willow Plank | +3 | +9 |  |  |  | +6 |  |  |
 | Willow Paper |  |  | +12 |  |  |  | +5 |  |
 | Oat String |  | +3 |  |  | +6 |  | +9 |  |
 | Oat Grains | +12 |  | +5 |  |  |  |  |  |
@@ -189,7 +187,7 @@ Feeding Time 由坐骑的 **Average Limit**（八项 Level Limit 之和除以 8�
 |---|---|---|---|---|---|---|---|---|
 | Sandstone Ingot |  |  |  | +6 |  | +14 |  |  |
 | Sandstone Gem | +6 |  |  | +3 |  |  |  | +11 |
-| Acacia Wood | +3 | +11 |  |  |  | +6 |  |  |
+| Acacia Plank | +3 | +11 |  |  |  | +6 |  |  |
 | Acacia Paper |  |  | +14 |  |  |  | +6 |  |
 | Malt String |  | +3 |  |  | +6 |  | +11 |  |
 | Malt Grains | +14 |  | +6 |  |  |  |  |  |
@@ -204,7 +202,7 @@ Feeding Time 由坐骑的 **Average Limit**（八项 Level Limit 之和除以 8�
 |---|---|---|---|---|---|---|---|---|
 | Iron Ingot |  |  |  | +6 |  | +16 |  |  |
 | Iron Gem | +7 |  |  | +3 |  |  |  | +12 |
-| Spruce Wood | +3 | +12 |  |  |  | +7 |  |  |
+| Spruce Plank | +3 | +12 |  |  |  | +7 |  |  |
 | Spruce Paper |  |  | +16 |  |  |  | +6 |  |
 | Hops String |  | +3 |  |  | +7 |  | +12 |  |
 | Hops Grains | +16 |  | +6 |  |  |  |  |  |
@@ -219,7 +217,7 @@ Feeding Time 由坐骑的 **Average Limit**（八项 Level Limit 之和除以 8�
 |---|---|---|---|---|---|---|---|---|
 | Silver Ingot |  |  |  | +7 |  | +18 |  |  |
 | Silver Gem | +8 |  |  | +4 |  |  |  | +14 |
-| Jungle Wood | +4 | +14 |  |  |  | +8 |  |  |
+| Jungle Plank | +4 | +14 |  |  |  | +8 |  |  |
 | Jungle Paper |  |  | +18 |  |  |  | +7 |  |
 | Rye String |  | +4 |  |  | +8 |  | +14 |  |
 | Rye Grains | +18 |  | +7 |  |  |  |  |  |
@@ -234,7 +232,7 @@ Feeding Time 由坐骑的 **Average Limit**（八项 Level Limit 之和除以 8�
 |---|---|---|---|---|---|---|---|---|
 | Cobalt Ingot |  |  |  | +8 |  | +20 |  |  |
 | Cobalt Gem | +9 |  |  | +4 |  |  |  | +15 |
-| Dark Wood | +4 | +15 |  |  |  | +9 |  |  |
+| Dark Plank | +4 | +15 |  |  |  | +9 |  |  |
 | Dark Paper |  |  | +20 |  |  |  | +8 |  |
 | Millet String |  | +4 |  |  | +9 |  | +15 |  |
 | Millet Grains | +20 |  | +8 |  |  |  |  |  |
@@ -249,7 +247,7 @@ Feeding Time 由坐骑的 **Average Limit**（八项 Level Limit 之和除以 8�
 |---|---|---|---|---|---|---|---|---|
 | Kanderstone Ingot |  |  |  | +8 |  | +22 |  |  |
 | Kanderstone Gem | +10 |  |  | +4 |  |  |  | +17 |
-| Light Wood | +4 | +17 |  |  |  | +10 |  |  |
+| Light Plank | +4 | +17 |  |  |  | +10 |  |  |
 | Light Paper |  |  | +22 |  |  |  | +8 |  |
 | Decay String |  | +4 |  |  | +10 |  | +17 |  |
 | Decay Grains | +22 |  | +8 |  |  |  |  |  |
@@ -264,7 +262,7 @@ Feeding Time 由坐骑的 **Average Limit**（八项 Level Limit 之和除以 8�
 |---|---|---|---|---|---|---|---|---|
 | Diamond Ingot |  |  |  | +9 |  | +24 |  |  |
 | Diamond Gem | +10 |  |  | +4 |  |  |  | +18 |
-| Pine Wood | +4 | +18 |  |  |  | +10 |  |  |
+| Pine Plank | +4 | +18 |  |  |  | +10 |  |  |
 | Pine Paper |  |  | +24 |  |  |  | +9 |  |
 | Rice String |  | +4 |  |  | +10 |  | +18 |  |
 | Rice Grains | +24 |  | +9 |  |  |  |  |  |
@@ -279,7 +277,7 @@ Feeding Time 由坐骑的 **Average Limit**（八项 Level Limit 之和除以 8�
 |---|---|---|---|---|---|---|---|---|
 | Molten Ingot |  |  |  | +9 |  | +26 |  |  |
 | Molten Gem | +11 |  |  | +5 |  |  |  | +20 |
-| Avo Wood | +5 | +20 |  |  |  | +11 |  |  |
+| Avo Plank | +5 | +20 |  |  |  | +11 |  |  |
 | Avo Paper |  |  | +26 |  |  |  | +9 |  |
 | Sorghum String |  | +5 |  |  | +11 |  | +20 |  |
 | Sorghum Grains | +26 |  | +9 |  |  |  |  |  |
@@ -294,7 +292,7 @@ Feeding Time 由坐骑的 **Average Limit**（八项 Level Limit 之和除以 8�
 |---|---|---|---|---|---|---|---|---|
 | Voidstone Ingot |  |  |  | +10 |  | +28 |  |  |
 | Voidstone Gem | +12 |  |  | +5 |  |  |  | +21 |
-| Sky Wood | +5 | +21 |  |  |  | +12 |  |  |
+| Sky Plank | +5 | +21 |  |  |  | +12 |  |  |
 | Sky Paper |  |  | +28 |  |  |  | +10 |  |
 | Hemp String |  | +5 |  |  | +12 |  | +21 |  |
 | Hemp Grains | +28 |  | +10 |  |  |  |  |  |
@@ -309,7 +307,7 @@ Feeding Time 由坐骑的 **Average Limit**（八项 Level Limit 之和除以 8�
 |---|---|---|---|---|---|---|---|---|
 | Dernic Ingot |  |  |  | +10 |  | +29 |  |  |
 | Dernic Gem | +12 |  |  | +5 |  |  |  | +22 |
-| Dernic Wood | +5 | +22 |  |  |  | +12 |  |  |
+| Dernic Plank | +5 | +22 |  |  |  | +12 |  |  |
 | Dernic Paper |  |  | +29 |  |  |  | +10 |  |
 | Dernic String |  | +5 |  |  | +12 |  | +22 |  |
 | Dernic Grains | +29 |  | +10 |  |  |  |  |  |
@@ -324,7 +322,7 @@ Feeding Time 由坐骑的 **Average Limit**（八项 Level Limit 之和除以 8�
 |---|---|---|---|---|---|---|---|---|
 | Titanium Ingot |  |  |  | +11 |  | +30 |  |  |
 | Titanium Gem | +13 |  |  | +5 |  |  |  | +23 |
-| Maple Wood | +5 | +23 |  |  |  | +13 |  |  |
+| Maple Plank | +5 | +23 |  |  |  | +13 |  |  |
 | Maple Paper |  |  | +30 |  |  |  | +11 |  |
 | Jute String |  | +5 |  |  | +13 |  | +23 |  |
 | Jute Grains | +30 |  | +11 |  |  |  |  |  |
@@ -339,7 +337,7 @@ Feeding Time 由坐骑的 **Average Limit**（八项 Level Limit 之和除以 8�
 |---|---|---|---|---|---|---|---|---|
 | Cinnabar Ingot |  |  |  | +11 |  | +31 |  |  |
 | Cinnabar Gem | +13 |  |  | +5 |  |  |  | +23 |
-| Redwood Wood | +5 | +23 |  |  |  | +13 |  |  |
+| Redwood Plank | +5 | +23 |  |  |  | +13 |  |  |
 | Redwood Paper |  |  | +31 |  |  |  | +11 |  |
 | Heather String |  | +5 |  |  | +13 |  | +23 |  |
 | Heather Grains | +31 |  | +11 |  |  |  |  |  |
@@ -361,4 +359,4 @@ Feeding Time 由坐骑的 **Average Limit**（八项 Level Limit 之和除以 8�
 - 后代的 **Level Limit** 和 **Max Level**（包括其 **Potential**）基于两只父母 Level Limit 的平均值，加上一定的随机浮动和额外加成。
   - 父母的 **Max Level** 不会影响后代的属性。
   - 为了最大化后代的 Potential 增益，你应该将两只父母都 Feeding 至 Level Limit 满值，并尽量缩小双方 Level Limit 之间的差距。如果父母双方 Level Limit 差距过大，繁育出的后代可能反而不如高上限的那一方父母。
-- 后代的**颜色**将是父母颜色的随机组合。**Primary Color（主色）**总是父母双方之一的颜色；**Secondary Color（副色）**有 **4%** 的概率发生变异，产生父母双方均不具备的颜色。
+- 后代的**颜色**将是父母颜色的随机组合。
