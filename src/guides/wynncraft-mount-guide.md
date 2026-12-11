@@ -95,7 +95,7 @@ Current Level 可以通过骑乘并收集 **Powerups** 来提升，最高可提�
 | ![Speed Boost](/assets/images/guides/wynncraft/mounts/speed-boost.png) | **Speed Boost**（速度推进） | 增益 | 无 | 短时间内按倍率提升坐骑极速 | 最多连续拾取 3 次，效果叠加；不受 Multiplier 影响 |
 | ![Energy Boost](/assets/images/guides/wynncraft/mounts/energy-boost.png) | **Energy Boost**（能量推进） | 增益 | 2 Energy | 恢复 **25** 点 Energy | 坐骑八项属性的平均等级达到 50 或以上后才会刷新；不受 Multiplier 影响 |
 
-其余特殊 Boost 道具没有图标，效果如下：
+其余特殊 Boost 道具的图标在 Wiki 上尚未确定，效果如下：
 
 | 名称 | 类型 | 消耗 | 效果 | 备注 |
 |---|---|---|---|---|
