@@ -1,14 +1,14 @@
 ---
 title: "Wynncraft 坐骑指南"
 game_version: "2.2.0"
-updated: "2026-08-10"
+updated: "2026-12-11"
 category: "mounts"
 ---
 
 ::: info
 **注意：** 本页面仍在建设中，部分内容可能不完整。
 
-**信息来源**：本文内容翻译自 Wynncraft Wiki —— [Mounts](https://wynncraft.wiki.gg/wiki/Mounts)。另有[个人攻略](/guides/wynncraft-mount-strategy.html)页面，是按照经验总结出的一些心得。
+**信息来源**：本文内容翻译自 Wynncraft Wiki —— [Mounts](https://wynncraft.wiki.gg/wiki/Mounts)，最近同步于 2026-12-11（Wiki 页面最后修订于 2026-12-04）。另有[个人攻略](/guides/wynncraft-mount-strategy.html)页面，是按照经验总结出的一些心得。
 :::
 
 **坐骑系统（Mounts）** 是在 **2.2.0**「Fruma Expansion」版本中引入的。
@@ -25,7 +25,7 @@ category: "mounts"
 |---|---|---|---|---|
 | **Horse** | **Saddle**（鞍具）<br>**Whistle**（哨笛） | **Ternaves Ranch**, Wynn | Combat Level 9<br>完成 Quest「Stable Story」 | 最高极速，操控性良好<br>加速较慢 |
 | **Wyvern** | **Reins**（缰绳）<br>**Flute**（长笛） | **Bantisu Quarters**, Gavel | Combat Level 84<br>完成 Quest「The Canyon Guides」 | 可飞行，有最大高度限制<br>速度和加速较慢 |
-| **Adasaur** | **Harness**（马具）<br>**Ocarina**（陶笛） | **Aldwell Sanctuary**, Fruma | Combat Level 115<br>完成 Quest「Burning Bonds」 | 加速快，跳跃/台阶高度高<br>操控性差，转弯严重失速 |
+| **Adasaur** | **Harness**（马具）<br>**Ocarina**（陶笛） | **Aldwell Sanctuary**, Fruma | Combat Level 114<br>完成 Quest「Burning Bonds」 | 加速快，跳跃/台阶高度高<br>操控性差，转弯严重失速 |
 
 ## 坐骑属性（Mount Stats）
 
@@ -49,7 +49,7 @@ Current Level 可以通过骑乘并收集 **Powerups** 来提升，最高可提�
 - **Acceleration**（加速）：决定坐骑达到最高速度的快慢。
 - **Jump Height**（跳跃高度）：提升坐骑的跳跃高度。（对于 Wyvern，此属性称为 **Altitude**（飞行高度），决定其离地面的最大飞行高度。）
 - **Energy**（能量）：提升坐骑的最大 Energy。
-- **Handling**（操控）：决定坐骑对转向的响应速度、转弯时的失速程度，以及可攀爬的台阶高度。
+- **Handling**（操控）：决定坐骑转弯时的失速程度，以及可以攀爬的台阶高度。
 - **Toughness**（坚韧）：降低坐骑被敌人惊吓的概率；当骑手受到伤害时，坐骑有可能将玩家甩下，Toughness 可减少该概率。
 - **Boost**（推进）：提升坐骑从 Boost Powerups 中获得的速度或 Energy 加成。
 - **Training**（训练）：提升坐骑从 Stat Powerups 中获得的等级数量。
@@ -58,28 +58,64 @@ Current Level 可以通过骑乘并收集 **Powerups** 来提升，最高可提�
 
 ## 骑行与训练（Riding & Training）
 
-召唤坐骑后，玩家会自动进入骑乘状态。此时无法攻击或施法，但仍会受到怪物伤害，且有一定概率被直接甩下；该概率可通过提升 **Toughness** 属性来降低。按住 **Shift** 可以 Dismount，前提是坐骑处于静止且接触地面的状态。
+召唤坐骑后，玩家会自动进入骑乘状态。此时无法攻击或施法，但仍会受到怪物伤害，且有一定概率被直接甩下；该概率可通过提升 **Toughness** 属性来降低。
 
-骑乘任意坐骑时，附近会频繁刷新随机 **Powerups**。只要坐骑的 Energy 未耗尽（详见「Energy」部分），触碰到 Powerups 会消耗 **2 点 Energy**，并提升坐骑八项属性中的一项，具体取决于道具的外观。提升 **Training** 属性后，所有通过 Powerups 获得的等级都会增加少量加成（例如：每道具 +1.1 级而非 +1 级）。
+骑乘状态下可以通过以下方式下马（Dismount）：
 
-更罕见地，还会出现 **Boost Powerups**，这些是临时增益，效果可通过提升 **Boost** 属性增强。**Energy Boost** 可恢复少量 Energy，**Speed Boost** 可短暂大幅提升坐骑极速。它们同样消耗 Energy，且当坐骑 Energy 为 0 时无法拾取，包括本应恢复能量的 Energy Boost。
+- 按住 **Shift**（坐骑必须处于静止且接触地面的状态）
+- 再次使用召唤坐骑的道具
+- 接触水面
 
-| Icon | Name |
-|---|---|
-| ![Speed Boost](/assets/images/guides/wynncraft/mounts/speed-boost.png) | **Speed Boost**（速度推进） |
-| ![Energy Boost](/assets/images/guides/wynncraft/mounts/energy-boost.png) | **Energy Boost**（能量推进） |
-| ![Speed](/assets/images/guides/wynncraft/mounts/speed.png) | **Speed**（速度） |
-| ![Acceleration](/assets/images/guides/wynncraft/mounts/acceleration.png) | **Acceleration**（加速） |
-| ![Jump Height / Altitude](/assets/images/guides/wynncraft/mounts/jump-height-altitude.png) | **Jump Height / Altitude**（跳跃高度 / 飞行高度） |
-| ![Energy](/assets/images/guides/wynncraft/mounts/energy.png) | **Energy**（能量） |
-| ![Handling](/assets/images/guides/wynncraft/mounts/handling.png) | **Handling**（操控） |
-| ![Toughness](/assets/images/guides/wynncraft/mounts/toughness.png) | **Toughness**（坚韧） |
-| ![Boost](/assets/images/guides/wynncraft/mounts/boost.png) | **Boost**（推进） |
-| ![Training](/assets/images/guides/wynncraft/mounts/training.png) | **Training**（训练） |
+关于各坐骑的机动性细节，可参阅 Wiki 的 [Horse](https://wynncraft.wiki.gg/wiki/Horse)、[Wyvern](https://wynncraft.wiki.gg/wiki/Wyvern) 与 [Adasaur](https://wynncraft.wiki.gg/wiki/Adasaur) 页面。
+
+当坐骑**至少有一项属性未达上限**、且 **Energy 大于 0** 时，附近会频繁刷新随机 **Powerups**。触碰 Powerup 会消耗 **2 点 Energy**，并提升坐骑八项属性中的一项，具体取决于道具的外观。提升 **Training** 属性后，所有通过 Powerups 获得的等级都会增加少量加成（例如：每道具 +1.1 级而非 +1 级）。
+
+在骑乘时打开背包，可在 **Mount Settings** 菜单中使用 **Mount Training** 开关完全关闭 Powerups 的刷新；同一菜单中的 **Joint Rider Preference** 则用于设置是否允许其他玩家同骑。
+
+### 同骑（Joint Riding）
+
+只要坐骑主人在 Mount Settings 中允许，其他玩家就可以作为乘客骑乘你的坐骑。**Joint Rider Preference** 可设置为允许任何人、仅队伍成员（Party）、仅公会成员（Guild）、仅好友，或不允许。
+
+### 道具一览（Powerups）
+
+更罕见地，还会出现 **Boost Powerups**：它们属于临时增益，效果可随 **Boost** 属性提升而增强；同样会消耗 Energy，且当坐骑 Energy 为 0 时无法拾取，包括本应恢复 Energy 的 Energy Boost。
+
+属性类道具只会在对应属性未达上限时刷新。下表为八种属性道具与两种基础 Boost 道具：
+
+| 图示 | 名称 | 类型 | 消耗 | 效果 | 备注 |
+|---|---|---|---|---|---|
+| ![Speed](/assets/images/guides/wynncraft/mounts/speed.png) | **Speed**（速度） | 属性 | 2 Energy | Speed +1 | — |
+| ![Acceleration](/assets/images/guides/wynncraft/mounts/acceleration.png) | **Acceleration**（加速） | 属性 | 2 Energy | Acceleration +1 | — |
+| ![Jump Height / Altitude](/assets/images/guides/wynncraft/mounts/jump-height-altitude.png) | **Jump Height / Altitude**（跳跃高度 / 飞行高度） | 属性 | 2 Energy | Jump Height / Altitude +1 | — |
+| ![Energy](/assets/images/guides/wynncraft/mounts/energy.png) | **Energy**（能量） | 属性 | 2 Energy | Energy +1 | — |
+| ![Handling](/assets/images/guides/wynncraft/mounts/handling.png) | **Handling**（操控） | 属性 | 2 Energy | Handling +1 | — |
+| ![Toughness](/assets/images/guides/wynncraft/mounts/toughness.png) | **Toughness**（坚韧） | 属性 | 2 Energy | Toughness +1 | — |
+| ![Boost](/assets/images/guides/wynncraft/mounts/boost.png) | **Boost**（推进） | 属性 | 2 Energy | Boost +1 | — |
+| ![Training](/assets/images/guides/wynncraft/mounts/training.png) | **Training**（训练） | 属性 | 2 Energy | Training +1 | — |
+| ![Speed Boost](/assets/images/guides/wynncraft/mounts/speed-boost.png) | **Speed Boost**（速度推进） | 增益 | 无 | 短时间内按倍率提升坐骑极速 | 最多连续拾取 3 次，效果叠加；不受 Multiplier 影响 |
+| ![Energy Boost](/assets/images/guides/wynncraft/mounts/energy-boost.png) | **Energy Boost**（能量推进） | 增益 | 2 Energy | 恢复 **25** 点 Energy | 坐骑八项属性的平均等级达到 50 或以上后才会刷新；不受 Multiplier 影响 |
+
+其余特殊 Boost 道具没有图标，效果如下：
+
+| 名称 | 类型 | 消耗 | 效果 | 备注 |
+|---|---|---|---|---|
+| **Fortune** | 增益 | 8 Energy | 30 秒内所有 Boost 类道具的刷新率提高 | — |
+| **Growth Spurt** | 增益 | 8 Energy | 8 秒内拾取道具时，有 50% 概率提升 **Limit** 而非 Current Level | — |
+| **Stampede** | 增益 | 8 Energy | 短时间内无敌，Speed / Acceleration / Handling 提升，且道具刷新更频繁 | 持续时间待确认 |
+| **Increased Appetite I** | 增益 | 4 Energy | 距下次喂食的时间减少 5 分钟 | — |
+| **Increased Appetite II** | 增益 | 6 Energy | 距下次喂食的时间减少 10 分钟 | — |
+| **Increased Appetite III** | 增益 | 8 Energy | 距下次喂食的时间减少 15 分钟 | — |
+| **Magnet I** | 增益 | 8 Energy | 20 秒内吸取 12 格范围内的道具，且不消耗 Energy | 已有 Magnet 生效时不会刷新 |
+| **Magnet II** | 增益 | 8 Energy | 20 秒内吸取 24 格范围内的道具，且不消耗 Energy | 同上 |
+| **Magnet III** | 增益 | 8 Energy | 20 秒内吸取 42 格范围内的道具，且不消耗 Energy | 同上 |
+| **Multiplier I** | 增益 | 4 Energy | 使下一个拾取的道具效果 ×2 | 已有 Multiplier 生效时不会刷新 |
+| **Multiplier II** | 增益 | 6 Energy | 使下一个拾取的道具效果 ×3 | 同上 |
+| **Multiplier III** | 增益 | 10 Energy | 使下一个拾取的道具效果 ×5 | 同上 |
+| **Item Bag** | 增益 | 无 | 获得随机战利品 | 奖励包含 Emerald Blocks、Liquid Emeralds、Ability Shards 与 Kibble；Multiplier 会增加掉落次数 |
 
 ### Energy
 
-坐骑拥有一项额外属性称为 **Energy**。它显示在提示信息和屏幕左侧的绿色条中，在骑乘移动时会随时间消耗。当 Energy 完全耗尽时，坐骑的极速会略微降低；更重要的是，此时不再能通过拾取 Powerups 来升级（但道具仍会继续刷新）。
+坐骑拥有一项额外属性称为 **Energy**。它显示在提示信息和屏幕左侧的绿色条中，在骑乘移动时会随时间消耗。当 Energy 完全耗尽时，坐骑的极速会略微降低；更重要的是，此时不再能通过拾取 Powerups 来升级。
 
 当 Energy 耗尽时，可以通过拾取 Boost Powerups 或喂食 **Crafting Materials** 来恢复 Energy，后者还能继续训练坐骑，并附带提升 Level Limit 的益处（详见下文）。最大 Energy 可通过提升 **Energy** 属性来增加。
 
@@ -88,7 +124,7 @@ Current Level 可以通过骑乘并收集 **Powerups** 来提升，最高可提�
 在 **Enclosure** 菜单中，可以在坐骑鞍具旁的 5 个槽位（Silverbull 订阅者为 7 个）中放入 Crafting Materials 来喂食坐骑。
 
 - **Material Level：** 坐骑无法被喂食采集等级高于其最高单项属性的材料。
-- **Queue：** 坐骑会从最左侧的槽位开始依次进食。只要槽位中始终保留至少 1 个材料，你可以随时更换 Queue 中的材料而不会中断计时。
+- **Queue：** 坐骑会从最左侧的槽位开始依次进食。只要槽位中始终保留至少 1 个材料，你可以随时更换 Queue 中的材料而不会中断计时；若将材料全部取出，计时会重置。
 
 #### Feeding Time
 
@@ -113,7 +149,7 @@ Feeding Time 由坐骑的 **Average Limit**（八项 Level Limit 之和除以 8�
 
 每种 Crafting Material 都会提升一组不同的坐骑 Level Limit，直到该属性达到其 Max Level。
 
-尽管书中提到了优质食物，**但目前没有证据表明喂食不同星级（✫✫✫ / ✫✫✫ / ✫✫✫）的材料在效果上有差异。**
+尽管书中提到了优质食物，**但目前没有证据表明喂食不同星级（✫ / ✫✫ / ✫✫✫）的材料在效果上有差异。**
 
 决定属性点数的因素是**材料的等级**。此外，材料描述中属性的排列顺序决定了属性点数的分配比例。
 
@@ -128,6 +164,8 @@ Feeding Time 由坐骑的 **Average Limit**（八项 Level Limit 之和除以 8�
 - **Oil**（油）：Handling、Training 和 Altitude
 - **Meat**（肉）：Energy 和 Acceleration
 
+此外，每天首次以 **B 级或以上** 完成 Time Trial，会永久提升所用坐骑一项或两项属性的 **Limit**（提升幅度取决于赛道，且不会超过该属性的 Max Level）。详见下文「Time Trials」一节。
+
 #### 材料属性速查表（Crafting Materials Quick Reference）
 
 下方为各级别 Crafting Materials 的属性加成速查表。切换 Tab 可查看不同等级。所有表格中的属性列名均使用英文原名，以便与游戏内显示一致。
@@ -138,7 +176,7 @@ Feeding Time 由坐骑的 **Average Limit**（八项 Level Limit 之和除以 8�
 
 > **等级 1 材料** — 每组提供总计 **12** 点属性。
 
-| Material | Speed | Acceleration | Jump Height / Altitude | Energy | Handling | Toughness | Boost | Training |
+| Material | Speed | Acceleration | Altitude | Energy | Handling | Toughness | Boost | Training |
 |---|---|---|---|---|---|---|---|---|
 | Copper Ingot |  |  |  | +4 |  | +8 |  |  |
 | Copper Gem | +4 |  |  | +2 |  |  |  | +6 |
@@ -360,3 +398,17 @@ Feeding Time 由坐骑的 **Average Limit**（八项 Level Limit 之和除以 8�
   - 父母的 **Max Level** 不会影响后代的属性。
   - 为了最大化后代的 Potential 增益，你应该将两只父母都 Feeding 至 Level Limit 满值，并尽量缩小双方 Level Limit 之间的差距。如果父母双方 Level Limit 差距过大，繁育出的后代可能反而不如高上限的那一方父母。
 - 后代的**颜色**将是父母颜色的随机组合。
+
+## Time Trials（计时赛）
+
+**Time Trial** 是单人挑战：玩家需要骑着指定类型的坐骑，在限定时间内跑完一条固定赛道并经过全部检查点。每条赛道分为 **B / A / S / S+** 四个评级，其中 S+ 不提供奖励。
+
+每天首次以 **B 级或以上** 完成某条赛道时，会永久提升所用坐骑一项或两项属性的 **Limit**；提升哪项属性、提升多少取决于具体的赛道，且不会超过该属性的 **Max Level**。各赛道的每日奖励对每只坐骑每天各可领取一次。
+
+| 坐骑 | Speed | Acceleration | Altitude / Jump Height | Energy | Handling | Toughness | Boost | Training |
+|---|---|---|---|---|---|---|---|---|
+| **Horse** | Black Road Runaround +3 | Dash Across the Dunes +4 | — | Fast-Paced Pilgrimage +3<br>Hazardous Hike +4 | Rush Around the Ruins +4<br>Swampyard Scramble +6<br>Autumnal Athletics +5 | — | Autumnal Athletics +5 | Llevigar Leg Day +5<br>Hazardous Hike +4 |
+| **Wyvern** | Sky-High Soar +4 | Bremmyn Bustle +4 | Sky-High Soar +5 | Abyssal Aerobatics +4 | Bremmyn Bustle +4<br>Abyssal Aerobatics +5 | Volcanic Venture +9 | South Canyon Competition +4 | South Canyon Competition +4 |
+| **Adasaur** | Mistwood March +5<br>Stygian Sprint +5 | Stygian Sprint +5 | Hyloch Hustle +10 | — | Mistwood March +5 | — | Lexdale Lumber +5 | Lexdale Lumber +5 |
+
+> 表中数值为对应属性 Limit 的永久提升量。完整的赛道列表、等级要求与各评级时间，见 Wiki 的 [Time Trials](https://wynncraft.wiki.gg/wiki/Time_Trials) 页面。

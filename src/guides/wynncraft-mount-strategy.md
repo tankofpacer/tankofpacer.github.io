@@ -7,6 +7,8 @@ category: "mounts"
 
 ::: info
 **注意：** 本页面为个人攻略与心得整理，内容基于实际游戏体验，可能与官方 Wiki 存在差异。
+
+!!信息已过时：!! 本文写于 **2.2.0** 早期（最后更新 2026-08-10）。官方 Wiki 此后已有更新，且笔者将结合实际游玩经验重写本页；在重写完成前，机制性内容请以[坐骑指南](/guides/wynncraft-mount-guide.html)与[官方 Wiki](https://wynncraft.wiki.gg/wiki/Mounts)为准。
 :::
 
 ## 坐骑选择建议
